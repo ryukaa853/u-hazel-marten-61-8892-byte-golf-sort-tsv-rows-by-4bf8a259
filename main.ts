@@ -1,1 +1,2 @@
-t = require('fs'), p = process.env, i = p.MAKEFUN_INPUT_DIR, o = p.MAKEFUN_OUTPUT_DIR, n = t.readdirSync(i)[0], g = x => x.replace(/\d+/g, y => y.padStart(99, 0)).split('\t')[1]; t.writeFileSync(o + '/' + n.slice(0, -2) + 'out', t.readFileSync(i + '/' + n, 'utf8').split('\n').slice(0, -1).sort((a, b) => g(a) < g(b) ? -1 : g(a) > g(b)).join('\n') + '\n')
+n = require('fs').readdirSync(process.env.MAKEFUN_INPUT_DIR)[0], g = x => x.replace(/\d+/g, y => y.padStart(99, 0)).split('\t')[1];
+require('fs').writeFileSync(process.env.MAKEFUN_OUTPUT_DIR + '/' + n.slice(0, -2) + 'out', require('fs').readFileSync(process.env.MAKEFUN_INPUT_DIR + '/' + n, 'utf8').split('\n').slice(0, -1).sort((a, b) => g(a) < g(b) ? -1 : g(a) > g(b)).join('\n') + '\n')
